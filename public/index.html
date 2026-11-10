@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMate - To-Do List</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>TaskMate</h1>
+        <p>Organize your day, one task at a time.</p>
+    </header>
+
+    <main>
+        <section class="task-form">
+            <h2>My Tasks</h2>
+
+            <form id="task-form">
+                <input
+                    type="text"
+                    id="task-input"
+                    placeholder="Task title"
+                    required
+                >
+
+                <input
+                    type="date"
+                    id="due-date-input"
+                    required
+                >
+
+                <button type="submit" id="submit-btn">Add Task</button>
+                <button type="button" id="cancel-btn" class="secondary-btn" hidden>Cancel</button>
+            </form>
+
+            <!-- Pesan sukses / gagal dari operasi task -->
+            <p id="message" class="message" hidden></p>
+        </section>
+
+        <section class="task-list">
+            <div class="list-header">
+                <h2>Task List</h2>
+
+                <!-- Jumlah task menyesuaikan data dari server -->
+                <div class="task-counts">
+                    <span id="total-count">0 total tasks</span>
+                    <span id="remaining-count">0 tasks remaining</span>
+                </div>
+            </div>
+
+            <!-- Filter task: Semua / Aktif / Selesai -->
+            <div class="filters">
+                <button type="button" class="filter-btn active" data-filter="all">Semua</button>
+                <button type="button" class="filter-btn" data-filter="active">Aktif</button>
+                <button type="button" class="filter-btn" data-filter="completed">Selesai</button>
+            </div>
+
+            <div id="task-container">
+                <p class="empty-tasks">Loading tasks...</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+
+/* Reset dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Tampilan halaman: biru sangat muda, teks gelap */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eef2f9;
+    color: #1f2937;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+header h1 {
+    font-size: 34px;
+    color: #4568dc;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #6b7280;
+    font-size: 15px;
+}
+
+/* Konten utama */
+main {
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+/* Card putih dengan border tipis (tanpa shadow tebal) */
+.task-form,
+.task-list {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f2;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 18px;
+    color: #1f2937;
+}
+
+/* Form tambah / ubah task */
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+input[type="text"],
+input[type="date"] {
+    padding: 11px 14px;
+    border: 1px solid #d7dde8;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    outline: none;
+    background-color: #ffffff;
+    color: #1f2937;
+}
+
+input[type="text"] {
+    flex: 1;
+    min-width: 180px;
+}
+
+input[type="date"] {
+    flex: 0 0 160px;
+}
+
+input:focus {
+    border-color: #4568dc;
+}
+
+/* Tombol utama: biru TaskMate */
+button {
+    padding: 11px 20px;
+    background-color: #4568dc;
+    color: #ffffff;
+    border: 1px solid #4568dc;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+}
+
+button:hover {
+    background-color: #3454bd;
+    border-color: #3454bd;
+}
+
+/* Tombol sekunder (Cancel) */
+.secondary-btn {
+    background-color: #ffffff;
+    color: #4b5563;
+    border: 1px solid #d7dde8;
+}
+
+.secondary-btn:hover {
+    background-color: #f3f4f6;
+    border-color: #d7dde8;
+}
+
+/* Header daftar task: judul + jumlah task */
+.list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.task-counts {
+    display: flex;
+    gap: 14px;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* Filter: Semua / Aktif / Selesai */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+    margin-bottom: 6px;
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    background-color: #ffffff;
+    color: #4b5563;
+    border: 1px solid #d7dde8;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.filter-btn:hover {
+    background-color: #f3f4f6;
+    border-color: #d7dde8;
+}
+
+.filter-btn.active {
+    background-color: #4568dc;
+    color: #ffffff;
+    border-color: #4568dc;
+}
+
+.filter-btn.active:hover {
+    background-color: #3454bd;
+    border-color: #3454bd;
+}
+
+/* Daftar task */
+#task-container {
+    font-size: 14px;
+}
+
+.task-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #eef1f7;
+}
+
+.task-item:last-child {
+    border-bottom: none;
+}
+
+/* Checkbox status selesai */
+.task-checkbox {
+    width: 17px;
+    height: 17px;
+    margin-top: 2px;
+    accent-color: #4568dc;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* Informasi task */
+.task-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.task-title {
+    font-size: 14px;
+    color: #1f2937;
+    word-break: break-word;
+}
+
+.task-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+}
+
+.task-due {
+    color: #6b7280;
+}
+
+/* Status: hijau untuk selesai, netral untuk aktif */
+.status-done {
+    color: #16a34a;
+    font-weight: bold;
+}
+
+.status-active {
+    color: #6b7280;
+    font-weight: bold;
+}
+
+/* Task selesai: coret judulnya */
+.task-item.completed .task-title {
+    text-decoration: line-through;
+    color: #9ca3af;
+}
+
+/* Tombol Edit dan Delete */
+.task-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.task-actions button {
+    padding: 7px 13px;
+    font-size: 13px;
+}
+
+.edit-btn {
+    background-color: #ffffff;
+    color: #374151;
+    border: 1px solid #d7dde8;
+}
+
+.edit-btn:hover {
+    background-color: #f3f4f6;
+    border-color: #d7dde8;
+}
+
+.delete-btn {
+    background-color: #ffffff;
+    color: #dc2626;
+    border: 1px solid #f1c2c2;
+}
+
+.delete-btn:hover {
+    background-color: #fef2f2;
+    border-color: #f1c2c2;
+}
+
+/* Pesan sukses / gagal */
+.message {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.message.success {
+    color: #16a34a;
+}
+
+.message.error {
+    color: #dc2626;
+}
+
+/* Tampilan ketika tidak ada task */
+.empty-tasks {
+    color: #6b7280;
+    padding: 10px 0;
+}
+
+/* Responsif untuk layar kecil */
+@media (max-width: 560px) {
+    body {
+        padding: 24px 14px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    .task-form,
+    .task-list {
+        padding: 18px;
+    }
+
+    form {
+        flex-direction: column;
+    }
+
+    input[type="text"],
+    input[type="date"] {
+        flex: 1 1 auto;
+        width: 100%;
+    }
+
+    .task-item {
+        flex-wrap: wrap;
+    }
+
+    .task-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
